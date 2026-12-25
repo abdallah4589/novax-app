@@ -166,7 +166,7 @@
     <h4>رابط الإحالة الخاص بك</h4>
     <p>شارك الرابط مع أصدقائك لدعوتهم إلى NovaX</p>
     <div class="copy-box">
-      <input id="refLink" type="text" readonly value="" />
+      <input id="refLink" type="text" readonly value="https://t.me/novax_rewards_bot?start=invite" />
       <button class="copy-btn" onclick="copyText('refLink')">نسخ</button>
     </div>
   </div>
@@ -203,7 +203,7 @@
     <div class="field">
       <label>عنوان الإيداع (اضغط نسخ)</label>
       <div class="copy-box">
-        <input id="depAddress" type="text" readonly value="" />
+        <input id="depAddress" type="text" readonly value="0x9ce024d64c9ac3ba5dc192871a089b8bc2b07295" />
         <button class="copy-btn" onclick="copyText('depAddress')">نسخ</button>
       </div>
     </div>
@@ -312,35 +312,53 @@
 
   const tg = window.Telegram ? window.Telegram.WebApp : null;
   let user = { id: "guest", name: "زائر" };
-  if (tg) {
-    tg.ready();
-    tg.expand();
-    const u = tg.initDataUnsafe?.user;
-    if (u) {
-      user = { id: String(u.id), name: u.first_name + (u.username ? " (@" + u.username + ")" : "") };
+  try {
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.id) {
+        user = {
+          id: String(u.id),
+          name: (u.first_name || "مستخدم") + (u.username ? " (@" + u.username + ")" : "")
+        };
+      }
     }
-  }
+  } catch (e) {}
   document.getElementById("userBadge").textContent = user.name;
 
-  const refCode = user.id === "guest" ? "invite" : "ref_" + user.id;
-  document.getElementById("refLink").value = `https://t.me/${BOT_USERNAME}?start=${refCode}`;
-
-  const storageKey = `novax_state_${user.id}`;
-  let state = JSON.parse(localStorage.getItem(storageKey) || "null");
-  if (!state) {
-    state = {
-      nvx: WELCOME_BONUS_NVX,
-      usdt: 0.00,
-      totalDeposit: 0.00,
-      totalWithdraw: 0.00,
-      activePlanLevel: 0,
-      lastMiningClaim: 0
-    };
-    localStorage.setItem(storageKey, JSON.stringify(state));
+  function syncReferralLink() {
+    const refInput = document.getElementById("refLink");
+    if (!refInput) return;
+    const refCode = (user && user.id && user.id !== "guest") ? ("ref_" + user.id) : "invite";
+    const link = "https://t.me/" + BOT_USERNAME + "?start=" + refCode;
+    refInput.value = link;
+    refInput.setAttribute("value", link);
   }
+  syncReferralLink();
+
+  const storageKey = "novax_state_" + user.id;
+  let state = {
+    nvx: WELCOME_BONUS_NVX,
+    usdt: 0.00,
+    totalDeposit: 0.00,
+    totalWithdraw: 0.00,
+    activePlanLevel: 0,
+    lastMiningClaim: 0
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved && typeof saved === "object") {
+      state = Object.assign(state, saved);
+    } else {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+  } catch (e) {}
 
   function saveState() {
-    localStorage.setItem(storageKey, JSON.stringify(state));
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch (e) {}
   }
 
   function initPlanSelects() {
@@ -412,6 +430,7 @@
   }
 
   function render() {
+    syncReferralLink();
     const activePlan = DEPOSIT_PLANS.find(p => p.level === state.activePlanLevel);
     document.getElementById("currentPlanLabel").textContent = activePlan
       ? `مستوى ${activePlan.level} (${activePlan.dailyNvx}/يوم)`
@@ -433,33 +452,4 @@
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.style.display = "block";
-    setTimeout(() => { t.style.display = "none"; }, 2800);
-  }
-
-  function openModal(id) {
-    updateDepositAddress();
-    render();
-    document.getElementById(id).classList.add("active");
-  }
-
-  function openDepositWithPlan(level = 1) {
-    document.getElementById("depPlanSelect").value = String(level);
-    syncPlanAmount();
-    openModal("depositModal");
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("active");
-  }
-
-  function updateDepositAddress() {
-    const net = document.getElementById("depNetwork").value;
-    document.getElementById("depAddres
-  const refInput = document.getElementById("refLink");
-  const refCode = (user && user.id && user.id !== "guest") ? ("ref_" + user.id) : "invite";
-  const generatedRefLink = "https://t.me/" + BOT_USERNAME + "?start=" + refCode;
-  if (refInput) {
-    refInput.value = generatedRefLink;
-    refInput.setAttribute("value", generatedRefLink);
-      }
-    
+    setTimeout(() => {
