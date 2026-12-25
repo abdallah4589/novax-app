@@ -455,3 +455,11 @@
   function updateDepositAddress() {
     const net = document.getElementById("depNetwork").value;
     document.getElementById("depAddres
+  const refInput = document.getElementById("refLink");
+  const refCode = (user && user.id && user.id !== "guest") ? ("ref_" + user.id) : "invite";
+  const generatedRefLink = "https://t.me/" + BOT_USERNAME + "?start=" + refCode;
+  if (refInput) {
+    refInput.value = generatedRefLink;
+    refInput.setAttribute("value", generatedRefLink);
+      }
+    
