@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA COIN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #111b33;
+      --card-2: #162342;
+      --text: #f3f6ff;
+      --muted: #9fb0d4;
+      --accent: #f5b400;
+      --accent-2: #ffcf33;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #142244, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 16px 88px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 180, 0, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(245, 180, 0, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .pill {
+      background: rgba(255,255,255,0.08);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+    p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 10px 0 14px; }
+    .link-box {
+      background: rgba(0,0,0,0.32);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      word-break: break-all;
+      color: #dce7ff;
+      margin-bottom: 12px;
+    }
+    button.primary {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy {
+      background: #1f3361;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .btn-claim {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #111;
+    }
+    .btn-claim:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: rgba(8, 13, 26, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent-2);
+      min-height: 18px;
+    }
+    .nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(10, 16, 32, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px;
+    }
+    .nav button {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 2px;
+      border-radius: 10px;
+    }
+    .nav button.active {
+      background: rgba(245, 180, 0, 0.14);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">TON NETWORK • COMMUNITY REWARDS</div>
+
+  <div class="card">
+    <div class="header-row">
+      <h1>👥 Invite friends</h1>
+      <span class="pill" id="reward-per-ref">+10 / ref</span>
+    </div>
+    <p>Share your personal Telegram referral link. Earn 10 NEXORA for every eligible referral.</p>
+
+    <div class="link-box" id="referral-link">Loading link...</div>
+    <button class="primary btn-copy" id="copy-btn" type="button">Copy referral link</button>
+
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-label">Friends invited</div>
+        <div class="stat-val" id="friends-invited-count">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Pending rewards</div>
+        <div class="stat-val" id="pending-rewards-count">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Referral rewards paid</div>
+        <div class="stat-val" id="paid-rewards-count">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Reward per referral</div>
+        <div class="stat-val">10 NEXORA</div>
+      </div>
+    </div>
+
+    <button class="primary btn-claim" id="claim-btn" type="button">Claim eligible referral rewards</button>
+    <div class="status" id="status-msg"></div>
+  </div>
+
+  <nav class="nav">
+    <button type="button">⛏️ Mining</button>
+    <button type="button">🪙 Mint</button>
+    <button class="active" type="button">👥 Friends</button>
+    <button type="button">🏆 Levels</button>
+    <button type="button">🎯 Tasks</button>
+  </nav>
+
+  <script>
+    const REFERRAL_API = "https://nexora-coin-bot-v2.bdallahtantawy-1.workers.dev";
+    const BOT_USERNAME = "NexoraCoinTonBot";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    function getCurrentUserId() {
+      const tgUser = tg?.initDataUnsafe?.user;
+      if (tgUser?.id) return String(tgUser.id);
+      let id = localStorage.getItem("nexora_demo_user_id");
+      if (!id) {
+        id = "5643958010";
+        localStorage.setItem("nexora_demo_user_id", id);
+      }
+      return id;
+    }
+
+    function getReferralCode() {
+      const fromTg = tg?.initDataUnsafe?.start_param;
+      if (fromTg) return String(fromTg).trim();
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("startapp") || params.get("ref") || "").trim();
+    }
+
+    function extractInviterId(code) {
+      if (!code) return null;
+      return code.startsWith("ref_") ? code.replace("ref_", "").trim() : code.trim();
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("status-msg");
+      if (el) el.textContent = msg || "";
+    }
+
+    async function initReferrals() {
+      const myId = getCurrentUserId();
+      const shareLink = `https://t.me/${BOT_USERNAME}?startapp=ref_${myId}`;
+      document.getElementById("referral-link").textContent = shareLink;
+
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shareLink);
+          setStatus("Referral link copied!");
+        } catch {
+          setStatus("Copy failed, please select the link manually.");
+        }
+      });
+
+      const inviterId = extractInviterId(getReferralCode());
+      if (inviterId && inviterId !== myId) {
+        const sentKey = `nexora_ref_sent_${inviterId}_${myId}`;
+        if (!localStorage.getItem(sentKey)) {
+          try {
+            await fetch(`${REFERRAL_API}/referral/track`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ inviter_id: inviterId, invited_id: myId }),
+            });
+            localStorage.setItem(sentKey, "1");
+          } catch (e) {
+            console.error(e);
+          }
+        }
+      }
+
+      document.getElementById("claim-btn").addEventListener("click", async () => {
+        try {
+          const res = await fetch(`${REFERRAL_API}/referral/claim`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user_id: myId }),
+          });
+          const data = await res.json();
+          if (data.ok) {
+            setStatus(`Claimed ${data.claimed} NEXORA!`);
+            await refreshStats(myId);
+          } else {
+            setStatus("No pending referral rewards.");
+          }
+        } catch {
+          setStatus("Network error while claiming.");
+        }
+      });
+
+      await refreshStats(myId);
+    }
+
+    async function refreshStats(myId) {
+      try {
+        const res = await fetch(`${REFERRAL_API}/referral/stats?user_id=${encodeURIComponent(myId)}`);
+        if (!res.ok) return;
+        const stats = await res.json();
+        document.getElementById("friends-invited-count").textContent = String(stats.invited ?? 0);
+        document.getElementById("pending-rewards-count").textContent = String(stats.pending ?? 0);
+        document.getElementById("paid-rewards-count").textContent = String(stats.paid ?? 0);
+        const claimBtn = document.getElementById("claim-btn");
+        claimBtn.disabled = (stats.pending ?? 0) <= 0;
+        setStatus((stats.pending ?? 0) > 0 ? "" : "No pending referral rewards.");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initReferrals);
+  </script>
+</body>
+</html>
