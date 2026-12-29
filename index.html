@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEXORA COIN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #182240;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #3b82f6;
+      --gold: #d4a017;
+      --gold-soft: rgba(212, 160, 23, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172347 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      color: #f6d365;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .user-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card-2) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 6px 0 14px;
+    }
+
+    .pill-gold {
+      background: var(--gold-soft);
+      color: #ffd55a;
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .link-box {
+      background: #0d1326;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: #dce6ff;
+      word-break: break-all;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #253b6e;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c99212 0%, #9e6f07 100%);
+      color: #fff;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .stat {
+      background: #0e152a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0e152a;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .task-reward {
+      font-size: 12px;
+      color: #ffd55a;
+      margin-top: 2px;
+    }
+
+    .mini-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .nav-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="badge">TON NETWORK • COMMUNITY REWARDS</div>
+      <div class="user-pill" id="userPill">ID: 5643958010</div>
+    </div>
+
+    <section class="section active" id="tab-mining">
+      <div class="card">
+        <div class="row-head">
+          <h2>⛏️ Mining</h2>
+          <span class="pill-gold">4h Cycle</span>
+        </div>
+        <p class="sub">Activate mining every 4 hours to accumulate NEXORA COIN rewards.</p>
+        <div class="grid-2">
+          <div class="stat">
+            <div class="stat-label">Balance</div>
+            <div class="stat-val" id="balanceVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Cycle Timer</div>
+            <div class="stat-val" id="timerVal">Ready</div>
+          </div>
+        </div>
+        <button class="btn btn-blue" id="mineBtn" onclick="startMining()">Start Mining Session</button>
+        <div class="status" id="mineStatus"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tab-mint">
+      <div class="card">
+        <div class="row-head">
+          <h2>🪙 Mint</h2>
+          <span class="pill-gold">TON</span>
+        </div>
+        <p class="sub">Prepare your NEXORA balance for upcoming community minting and distribution.</p>
+        <div class="stat" style="margin-bottom:12px;">
+          <div class="stat-label">Available to Mint</div>
+          <div class="stat-val" id="mintableVal">0 NEXORA</div>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Minting opens once community pool unlocks.')">Check Mint Eligibility</button>
+      </div>
+    </section>
+
+    <section class="section" id="tab-friends">
+      <div class="card">
+        <div class="row-head">
+          <h2>👥 Invite friends</h2>
+          <span class="pill-gold" id="rewardBadge">+10 / ref</span>
+        </div>
+        <p class="sub">Share your personal Telegram referral link. Earn 10 NEXORA for every eligible referral.</p>
+        <div class="link-box" id="refLinkBox">https://t.me/NexoraCoinTonBot?startapp=ref_5643958010</div>
+        <button class="btn btn-primary" onclick="copyReferralLink()">Copy referral link</button>
+
+        <div class="grid-2">
+          <div class="stat">
+            <div class="stat-label">Friends invited</div>
+            <div class="stat-val" id="invitedVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pending rewards</div>
+            <div class="stat-val" id="pendingVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Referral rewards paid</div>
+            <div class="stat-val" id="paidVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Reward per referral</div>
+            <div class="stat-val" id="rewardVal">10 NEXORA</div>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" id="claimBtn" onclick="claimReferralRewards()">Claim eligible referral rewards</button>
+        <div class="status" id="refStatus">No pending referral rewards.</div>
+      </div>
+    </section>
+
+    <section class="section" id="tab-levels">
+      <div class="card">
+        <div class="row-head">
+          <h2>🏆 Levels</h2>
+          <span class="pill-gold">Tier 1</span>
+        </div>
+        <p class="sub">Climb tiers by inviting friends and completing daily mining cycles.</p>
+        <div class="task-item">
+          <div>
+            <div class="task-title">Bronze Explorer</div>
+            <div class="task-reward">0+ referrals • Base rate</div>
+          </div>
+          <span class="pill-gold">Active</span>
+        </div>
+        <div class="task-item">
+          <div>
+            <div class="task-title">Silver Scout</div>
+            <div class="task-reward">5+ referrals • +10% bonus</div>
+          </div>
+          <span class="user-pill">Locked</span>
+        </div>
+        <div class="task-item">
+          <div>
+            <div class="task-title">Gold Commander</div>
+            <div class="task-reward">20+ referrals • +25% bonus</div>
+          </div>
+          <span class="user-pill">Locked</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tab-tasks">
+      <div class="card">
+        <div class="row-head">
+          <h2>🎯 Tasks</h2>
+          <span class="pill-gold">Daily</span>
+        </div>
+        <p class="sub">Complete community actions to earn extra NEXORA points.</p>
+        <div class="task-item">
+          <div>
+            <div class="task-title">Join Official Channel</div>
+            <div class="task-reward">+25 NEXORA</div>
+          </div>
+          <button class="mini-btn" onclick="openChannelTask(this)">Open</button>
+        </div>
+        <div class="task-item">
+          <div>
+            <div class="task-title">Share Referral Link</div>
+            <div class="task-reward">+10 NEXORA / friend</div>
+          </div>
+          <button class="mini-btn" onclick="switchTab('friends')">Go</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="nav-btn active" data-tab="mining" onclick="switchTab('mining')">
+      <span class="nav-icon">⛏️</span>
+      <span>Mining</span>
+    </button>
+    <button class="nav-btn" data-tab="mint" onclick="switchTab('mint')">
+      <span class="nav-icon">🪙</span>
+      <span>Mint</span>
+    </button>
+    <button class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
+      <span class="nav-icon">👥</span>
+      <span>Friends</span>
+    </button>
+    <button class="nav-btn" data-tab="levels" onclick="switchTab('levels')">
+      <span class="nav-icon">🏆</span>
+      <span>Levels</span>
+    </button>
+    <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
+      <span class="nav-icon">🎯</span>
+      <span>Tasks</span>
+    </button>
+  </nav>
+
+  <script>
+    const API_BASE = "https://nexora-coin-bot-v2.bdallahtantawy-1.workers.dev";
+    const BOT_USERNAME = "NexoraCoinTonBot";
+    const FALLBACK_USER_ID = "5643958010";
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const userId = String((tgUser && tgUser.id) || FALLBACK_USER_ID);
+    const localStateKey = `nexora_local_${userId}`;
+
+    function getLocalState() {
+      try {
+        return JSON.parse(localStorage.getItem(localStateKey)) || { balance: 0, miningEnd: 0, channelDone: false };
+      } catch {
+        return { balance: 0, miningEnd: 0, channelDone: false };
+      }
+    }
+
+    function saveLocalState(state) {
+      localStorage.setItem(localStateKey, JSON.stringify(state));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `tab-${tabName}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      if (tg && typeof tg.showPopup === "function") {
+        tg.showPopup({ title: "NEXORA COIN", message: msg, buttons: [{ type: "ok" }] });
+      } else {
+        alert(msg);
+      }
+    }
+
+    function initReferralUI() {
+      const refLink = `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`;
+      document.getElementById("userPill").textContent = tgUser?.username ? `@${tgUser.username}` : `ID: ${userId}`;
+      document.getElementById("refLinkBox").textContent = refLink;
+    }
+
+    async function copyReferralLink() {
+      const link = document.getElementById("refLinkBox").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById("refStatus").textContent = "Referral link copied.";
+      } catch {
+        document.getElementById("refStatus").textContent = "Select and copy the link above.";
+      }
+    }
+
+    async function loadReferralStats() {
+      const statusEl = document.getElementById("refStatus");
+      try {
+        const res = await fetch(`${API_BASE}/referral/stats?user_id=${encodeURIComponent(userId)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const invited = Number(data.invited || 0);
+        const pending = Number(data.pending || 0);
+        const paid = Number(data.paid || 0);
+        const rewardPerRef = Number(data.rewardPerRef || 10);
+
+        document.getElementById("invitedVal").textContent = invited;
+        document.getElementById("pendingVal").textContent = pending;
+        document.getElementById("paidVal").textContent = paid;
+        document.getElementById("rewardVal").textContent = `${rewardPerRef} NEXORA`;
+        document.getElementById("rewardBadge").textContent = `+${rewardPerRef} / ref`;
+
+        const claimBtn = document.getElementById("claimBtn");
+        claimBtn.disabled = pending <= 0;
+        statusEl.textContent = pending > 0
+          ? `You have ${pending} NEXORA ready to claim.`
+          : "No pending referral rewards.";
+      } catch (err) {
+        statusEl.textContent = "Could not sync referral stats right now.";
+      }
+    }
+
+    async function claimReferralRewards() {
+      const claimBtn = document.getElementById("claimBtn");
+      const statusEl = document.getElementById("refStatus");
+      claimBtn.disabled = true;
+      statusEl.textContent = "Claiming rewards...";
+      try {
+        const res = await fetch(`${API_BASE}/referral/claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: userId, initData: tg?.initData || "" })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          const state = getLocalState();
+          state.balance = Number(state.balance || 0) + Number(data.claimed || 0);
+          saveLocalState(state);
+          renderMiningUI();
+          await loadReferralStats();
+          statusEl.textContent = `Claimed ${data.claimed || 0} NEXORA!`;
+        } else {
+          statusEl.textContent = data.error || "No pending referral rewards.";
+          await loadReferralStats();
+        }
+      } catch {
+        statusEl.textContent = "Claim request failed.";
+        claimBtn.disabled = false;
+      }
+    }
+
+    function startMining() {
+      const state = getLocalState();
+      const now = Date.now();
+      if (state.miningEnd > now) return;
+      state.miningEnd = now + 4 * 60 * 60 * 1000;
+      state.balance = Number(state.balance || 0) + 10;
+      saveLocalState(state);
+      renderMiningUI();
+      document.getElementById("mineStatus").textContent = "Mining active (+10 NEXORA credited for cycle).";
+    }
+
+    function openChannelTask(btn) {
+      const url = "https://t.me/NexoraCoinOfficial";
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+      const state = getLocalState();
+      if (!state.channelDone) {
+        state.channelDone = true;
+        state.balance = Number(state.balance || 0) + 25;
+        saveLocalState(state);
+        renderMiningUI();
+        btn.textContent = "Done";
+        btn.disabled = true;
+      }
+    }
+
+    function renderMiningUI() {
+      const state = getLocalState();
+      const now = Date.now();
+      const remaining = Math.max(0, Number(state.miningEnd || 0) - now);
+
+      document.getElementById("balanceVal").textContent = Number(state.balance || 0);
+      document.getElementById("mintableVal").textContent = `${Number(state.balance || 0)} NEXORA`;
+
+      const mineBtn = document.getElementById("mineBtn");
+      const timerVal = document.getElementById("timerVal");
+      if (remaining > 0) {
+        const hrs = Math.floor(remaining / 3600000);
+        const mins = Math.floor((remaining % 3600000) / 60000);
+        const secs = Math.floor((remaining % 60000) / 1000);
+        timerVal.textContent = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        mineBtn.disabled = true;
+        mineBtn.textContent = "Mining in Progress...";
+      } else {
+        timerVal.textContent = "Ready";
+        mineBtn.disabled = false;
+        mineBtn.textContent = "Start Mining Session";
+      }
+    }
+
+    initReferralUI();
+    renderMiningUI();
+    loadReferralStats();
+    setInterval(renderMiningUI, 1000);
+  </script>
+</body>
+</html>
