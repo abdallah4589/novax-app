@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEXORA COIN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <style>
+    :root {
+      --bg: #070e1d;
+      --card: #0e1930;
+      --card-2: #132240;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --blue: #2563eb;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(234, 179, 8, 0.24);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #102042 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 96px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 8px 0 10px;
+    }
+
+    .logo-ring {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: #0b1326;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      box-shadow: 0 0 24px rgba(234, 179, 8, 0.22);
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+    }
+
+    .hero .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 20, 40, 0.85);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #0b1326;
+      color: var(--gold);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-meta .name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .mini-meta .rank {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .status-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+      max-width: 150px;
+    }
+
+    .notify-bar {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .notify-bar .txt {
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: #dbeafe;
+    }
+
+    .notify-bar .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .row-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-muted {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .balance-big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 4px 0 12px;
+    }
+
+    .balance-big span {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-box .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15, #d97706);
+      color: #091020;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) var(--pct, 0%), rgba(148, 163, 184, 0.2) 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ring-inner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .notice-gold {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(234, 179, 8, 0.08);
+      border-inline-start: 3px solid var(--gold);
+      color: #fde68a;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .ref-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .level-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .level-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #eab308, #facc15);
+      transition: width 0.25s ease;
+    }
+
+    .task-card {
+      background: var(--card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-card h4 { font-size: 0.92rem; font-weight: 800; }
+    .task-card p { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
+
+    .task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .btn-sm {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sm.done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      cursor: default;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--err); direction: ltr; text-align: left; }
+
+    .debug {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--muted);
+      font-size: 0.73rem;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0a1224;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 2px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Welcome & Notifications Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      background: var(--card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 9px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .notif-item strong { color: var(--gold); display: block; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="heroHeader" class="hero">
+      <div class="logo-ring">N</div>
+      <h1>NEXORA COIN</h1>
+      <div class="sub" data-i18n="tagline">Mine • Earn • Grow</div>
+      <div class="badge-pill" data-i18n="networkBadge">TON NETWORK • COMMUNITY REWARDS</div>
+    </div>
+
+    <div id="compactHeader" class="top-bar" style="display:none;">
+      <div class="mini-brand">
+        <div class="mini-icon">N</div>
+        <div class="mini-meta">
+          <div class="name">NEXORA COIN</div>
+          <div class="rank" id="rankLabelCompact">Rank: Starter</div>
+        </div>
+      </div>
+      <span class="status-chip" data-i18n="activeChip">Active</span>
+      <select class="lang-select lang-switcher" aria-label="Language"></select>
+    </div>
+
+    <div id="heroLangWrap" style="text-align:center; margin-top:6px;">
+      <select class="lang-select lang-switcher" aria-label="Language"></select>
+    </div>
+
+
+    <!-- MINING -->
+    <section id="panel-mining" class="panel active">
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title" data-i18n="yourBalance">Your balance</span>
+          <span class="pill-muted">4H CYCLE</span>
+        </div>
+        <div class="balance-big"><span id="balanceVal">0.0000</span> <span>NEXORA</span></div>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="label" data-i18n="lifetimeEarned">Lifetime earned</div>
+            <div class="val" id="lifetimeVal">0.0000</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" data-i18n="timeRemaining">Time remaining</div>
+            <div class="val" id="miningTimer">04:00:00</div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="mineBtn" class="btn btn-gold" type="button">Start mining (Ad)</button>
+          <button id="mintQuickBtn" class="btn btn-blue" type="button" data-i18n="mintBtn">Mint</button>
+        </div>
+        <div id="miningMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">⛏️ <span data-i18n="miningSession">Mining Session</span></span>
+          <span class="pill-muted">4 HOURS</span>
+        </div>
+        <p class="desc" data-i18n="miningDesc">Activate one mining session every 4 hours with a rewarded ad to grow balance and rank.</p>
+        <div class="progress-wrap">
+          <div class="ring" id="progressRing" style="--pct:0%;">
+            <div class="ring-inner" id="progressPct">0%</div>
+          </div>
+          <div>
+            <div style="font-weight:800;" id="miningStateText">Ready</div>
+            <div class="desc" data-i18n="miningHint">+25 NEXORA per 4h session</div>
+          </div>
+        </div>
+        <div id="debugBox" class="debug"></div>
+      </div>
+    </section>
+
+    <!-- MINT -->
+    <section id="panel-mint" class="panel">
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">🪙 <span data-i18n="mintTitle">Mint</span></span>
+          <span class="pill-muted" data-i18n="notLive">Not live</span>
+        </div>
+        <div class="balance-big" style="margin-bottom:6px;">NEXORA</div>
+        <p class="desc" data-i18n="mintDesc">The Mint page is reserved for the official token contract and verified minting rules.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="stat-box">
+            <div class="label" data-i18n="networkLabel">Network</div>
+            <div class="val">TON Mainnet</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" data-i18n="supplyLabel">Planned total supply</div>
+            <div class="val">1,000,000,000</div>
+          </div>
+        </div>
+        <div class="notice-gold" data-i18n="mintNotice">
+          Minting is not active. No token is created or sent from this screen.
+        </div>
+      </div>
+    </section>
+
+    <!-- FRIENDS -->
+    <section id="panel-friends" class="panel">
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">👥 <span data-i18n="inviteTitle">Invite friends</span></span>
+          <span class="pill-muted">+10 / ref</span>
+        </div>
+        <p class="desc" data-i18n="inviteDesc">Share your personal Telegram referral link. Earn 10 NEXORA for every eligible referral.</p>
+        <div class="ref-box" id="refLinkBox">Open inside Telegram to generate your link.</div>
+        <button id="copyRefBtn" class="btn btn-outline" style="margin-top:10px;" type="button" data-i18n="copyRef">Copy referral link</button>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="stat-box">
+            <div class="label" data-i18n="friendsInvited">Friends invited</div>
+            <div class="val" id="friendsCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" data-i18n="refPendingLabel">Pending rewards</div>
+            <div class="val" id="refPendingVal">0</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="stat-box">
+            <div class="label" data-i18n="refPaid">Referral rewards paid</div>
+            <div class="val" id="refPaidVal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" data-i18n="refRateLabel">Reward per referral</div>
+            <div class="val">10 NEXORA</div>
+          </div>
+        </div>
+        <button id="claimRefBtn" class="btn btn-gold" style="margin-top:12px;" type="button" data-i18n="claimRef">Claim eligible referral rewards</button>
+        <div id="friendsMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- LEVELS -->
+    <section id="panel-levels" class="panel">
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">🏆 <span data-i18n="levelsTitle">Levels</span></span>
+          <span class="pill-muted" id="levelBadge">Starter</span>
+        </div>
+        <div class="balance-big" id="levelNameBig" style="margin-bottom:4px;">Starter</div>
+        <p class="desc" data-i18n="levelsDesc">Your level is based on total verified rewards earned.</p>
+        <div class="row-head" style="margin-top:12px; margin-bottom:0;">
+          <span class="desc" data-i18n="progressNext">Progress to next level</span>
+          <span class="pill-muted" id="levelPct">0%</span>
+        </div>
+        <div class="level-bar"><div class="level-fill" id="levelFill"></div></div>
+        <div class="grid-2">
+          <div class="stat-box"><div class="label">Explorer</div><div class="val">100</div></div>
+          <div class="stat-box"><div class="label">Builder</div><div class="val">500</div></div>
+          <div class="stat-box"><div class="label">Pro</div><div class="val">2,000</div></div>
+          <div class="stat-box"><div class="label">Legend</div><div class="val">10,000</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="panel-tasks" class="panel">
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">🎯 <span data-i18n="tasksTitle">Tasks & Rewards</span></span>
+          <span class="pill-muted">30 / 30</span>
+        </div>
+        <p class="desc" data-i18n="tasksDesc">Complete tasks and watch AdsGram rewards to earn NEXORA points.</p>
+
+        <div class="task-card">
+          <div>
+            <h4 data-i18n="dailyTaskTitle">Daily check-in (+2)</h4>
+            <p data-i18n="dailyTaskSub">30-day cycle = +10 bonus • Rewarded Ad</p>
+          </div>
+          <div class="task-actions">
+            <button id="dailyAdBtn" class="btn-sm btn-gold" type="button" data-i18n="claimBtn">Claim</button>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div>
+            <h4 data-i18n="channelTaskTitle">Join official NEXORA COIN channel (+5)</h4>
+            <p id="channelStatusText" data-i18n="channelStatus">Open channel then verify</p>
+          </div>
+          <div class="task-actions">
+            <button id="openChannelBtn" class="btn-sm btn-outline" type="button" data-i18n="openChannel">Open Channel</button>
+            <button id="verifyChannelBtn" class="btn-sm btn-gold" type="button" data-i18n="verifyBtn">Verify</button>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div>
+            <h4 data-i18n="shareTaskTitle">Share app with a friend (+10)</h4>
+            <p data-i18n="readyStatus">Ready</p>
+          </div>
+          <div class="task-actions">
+            <button id="shareTaskBtn" class="btn-sm btn-gold" type="button" data-i18n="startBtn">Start</button>
+          </div>
+        </div>
+
+        <div id="tasksMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-head">
+          <span class="row-title">📅 <span data-i18n="dailyCheckin">Daily check-in</span></span>
+          <span class="pill-muted">+2 / day</span>
+        </div>
+        <p class="desc" data-i18n="streakDesc">Claim 2 daily with an ad. Complete 30 consecutive days for a 10-point bonus.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="stat-box">
+            <div class="label" data-i18n="currentStreak">Current streak</div>
+            <div class="val" id="streakVal">0 / 30</div>
+          </div>
+          <div class="stat-box">
+            <div class="label" data-i18n="cycleRewards">Cycle rewards</div>
+            <div class="val" id="cycleVal">0 / 70</div>
+          </div>
+        </div>
+        <button id="dailyCardBtn" class="btn btn-gold" style="margin-top:12px;" type="button" data-i18n="claimDailyReward">Claim daily reward</button>
+      </div>
+    </section>
+  </div>
+
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="mining" type="button">⛏️<span data-i18n="navMining">Mining</span></button>
+    <button class="nav-btn" data-tab="mint" type="button">🪙<span data-i18n="navMint">Mint</span></button>
+    <button class="nav-btn" data-tab="friends" type="button">👥<span data-i18n="navFriends">Friends</span></button>
+    <button class="nav-btn" data-tab="levels" type="button">🏆<span data-i18n="navLevels">Levels</span></button>
+    <button class="nav-btn" data-tab="tasks" type="button">🎯<span data-i18n="navTasks">Tasks</span></button>
+  </nav>
+
+  <script>
+    const BLOCK_ID = "68597";
+    const API_BASE = "https://nexora-coin-bot-v2.bdallahtantawy-1.workers.dev";
+    const BOT_USERNAME = "NexoraCoinTonBot";
+    const CHANNEL_URL = "https://t.me/NexoraCoinOfficial";
+    const MINE_DURATION_MS = 4 * 60 * 60 * 1000;
+    const MINE_REWARD = 25;
+    const DAILY_DURATION_MS = 24 * 60 * 60 * 1000;
+    const DAILY_REWARD = 2;
+    const CHANNEL_REWARD = 5;
+    const SHARE_REWARD = 10;
+    const REF_REWARD = 10;
+
+    const LANG_OPTIONS = [
+      ["en", "English (EN)"],
+      ["ar", "العربية (AR)"],
+      ["es", "Español (ES)"],
+      ["fr", "Français (FR)"],
+      ["de", "Deutsch (DE)"],
+      ["ru", "Русский (RU)"],
+      ["zh", "中文 (ZH)"],
+      ["ja", "日本語 (JA)"],
+      ["ko", "한국어 (KO)"],
+      ["tr", "Türkçe (TR)"],
+      ["hi", "हिन्दी (HI)"],
+      ["pt", "Português (PT)"],
+      ["it", "Italiano (IT)"],
+      ["id", "Bahasa Indonesia (ID)"],
+      ["vi", "Tiếng Việt (VI)"],
+      ["fa", "فارسی (FA)"],
+      ["ur", "اردو (UR)"]
+    ];
+
+    const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
+
+    const BASE_EN = {
+      tagline: "Mine • Earn • Grow",
+      networkBadge: "TON NETWORK • COMMUNITY REWARDS",
+      activeChip: "Active",
+      welcomeBtn: "🔔 Welcome & Alerts",
+      alertsTag: "NEW",
+      notifyBanner: "Welcome to NEXORA COIN • +10 per referral • Join @NexoraCoinOfficial",
+      welcomeTitle: "Welcome & Notifications",
+      welcomeBody: "Welcome to NEXORA COIN! Mine every 4 hours (+25), claim daily (+2), complete tasks, and earn 10 NEXORA per referral.",
+      notifMiningTitle: "⛏️ Mining Cycle (4h)",
+      notifMiningBody: "Start a mining session every 4 hours with a rewarded ad to claim +25 NEXORA.",
+      notifRefTitle: "👥 Referral Bonus (+10)",
+      notifRefBody: "Earn 10 NEXORA for every eligible friend invited through your Telegram link.",
+      notifChannelTitle: "📢 Official Channel",
+      notifChannelBody: "Follow @NexoraCoinOfficial for updates, tasks, and TON Mint announcements.",
+      gotItBtn: "Got it",
+      yourBalance: "Your balance",
+      lifetimeEarned: "Lifetime earned",
+      timeRemaining: "Time remaining",
+      mintBtn: "Mint",
+      miningSession: "Mining Session",
+      miningDesc: "Activate one mining session every 4 hours with a rewarded ad to grow balance and rank.",
+      miningHint: "+25 NEXORA per 4h session",
+      miningReady: "Ready",
+      miningActive: "Active",
+      miningClaim: "Claim mining (+25)",
+      startMiningAd: "Start mining (Ad)",
+      mintTitle: "Mint",
+      notLive: "Not live",
+      mintDesc: "The Mint page is reserved for the official token contract and verified minting rules.",
+      networkLabel: "Network",
+      supplyLabel: "Planned total supply",
+      mintNotice: "Minting is not active. No token is created or sent from this screen.",
+      inviteTitle: "Invite friends",
+      inviteDesc: "Share your personal Telegram referral link. Earn 10 NEXORA for every eligible referral.",
+      copyRef: "Copy referral link",
+      friendsInvited: "Friends invited",
+      refPendingLabel: "Pending rewards",
+      refPaid: "Referral rewards paid",
+      refRateLabel: "Reward per referral",
+      claimRef: "Claim eligible referral rewards",
+      levelsTitle: "Levels",
+      levelsDesc: "Your level is based on total verified rewards earned.",
+      progressNext: "Progress to next level",
+      tasksTitle: "Tasks & Rewards",
+      tasksDesc: "Complete tasks and watch AdsGram rewards to earn NEXORA points.",
+      dailyTaskTitle: "Daily check-in (+2)",
+      dailyTaskSub: "30-day cycle = +10 bonus • Rewarded Ad",
+      claimBtn: "Claim",
+      claimedBtn: "Claimed",
+      channelTaskTitle: "Join official NEXORA COIN channel (+5)",
+      channelStatus: "Open channel then verify",
+      openChannel: "Open Channel",
+      verifyBtn: "Verify",
+      verifiedBtn: "Verified",
+      shareTaskTitle: "Share app with a friend (+10)",
+      readyStatus: "Ready",
+      startBtn: "Start",
+      dailyCheckin: "Daily check-in",
+      streakDesc: "Claim 2 daily with an ad. Complete 30 consecutive days for a 10-point bonus.",
+      currentStreak: "Current streak",
+      cycleRewards: "Cycle rewards",
+      claimDailyReward: "Claim daily reward",
+      navMining: "Mining",
+      navMint: "Mint",
+      navFriends: "Friends",
+      navLevels: "Levels",
+      navTasks: "Tasks",
+      rankPrefix: "Rank:",
+      adLoading: "Loading rewarded ad...",
+      adSuccess: "Ad completed! Reward credited.",
+      copied: "Referral link copied.",
+      noRefReward: "No pending referral rewards.",
+      refClaimed: "Referral rewards (+10/ref) claimed!",
+      miningStarted: "Mining session started for 4 hours.",
+      miningDone: "Mining reward (+25) claimed!",
+      dailyDone: "Daily check-in (+2) credited!",
+      dailyWait: "Daily reward already claimed for today.",
+      verifyFirst: "Open the channel first, then press Verify.",
+      tgOnlyNotice: "Open inside Telegram for AdsGram rewarded ads."
+    };
+
+    const I18N = {
+      en: { ...BASE_EN },
+      ar: {
+        ...BASE_EN,
+        tagline: "عدّن • اربح • تطوّر",
+        networkBadge: "شبكة TON • مكافآت المجتمع",
+        activeChip: "نشط",
+        welcomeBtn: "🔔 الترحيب والإشعارات",
+        alertsTag: "جديد",
+        notifyBanner: "أهلاً بك في NEXORA COIN • +10 لكل إحالة • انضم لـ @NexoraCoinOfficial",
+        welcomeTitle: "رسالة الترحيب والإشعارات",
+        welcomeBody: "مرحبًا بك في NEXORA COIN! عدّن كل 4 ساعات (+25)، طالب يوميًا (+2)، نفّذ المهام، واحصل على 10 عملات لكل إحالة.",
+        notifMiningTitle: "⛏️ دورة التعدين (4 ساعات)",
+        notifMiningBody: "فعّل جلسة تعدين كل 4 ساعات عبر إعلان مكافأة لاستلام +25 NEXORA.",
+        notifRefTitle: "👥 مكافأة الإحالة (+10)",
+        notifRefBody: "اربح 10 عملات NEXORA عن كل صديق مؤهل ينضم عبر رابط الإحالة الخاص بك.",
+        notifChannelTitle: "📢 القناة الرسمية",
+        notifChannelBody: "تابع @NexoraCoinOfficial لأحدث المهام والإشعارات وتحديثات السكّ.",
+        gotItBtn: "حسنًا",
+        yourBalance: "رصيدك الحالي",
+        lifetimeEarned: "إجمالي الأرباح",
+        timeRemaining: "الوقت المتبقي",
+        mintBtn: "سكّ العملة",
+        miningSession: "جلسة التعدين",
+        miningDesc: "فعّل جلسة تعدين كل 4 ساعات عبر إعلان مكافأة لزيادة رصيدك ومستواك.",
+        miningHint: "+25 NEXORA لكل جلسة 4 ساعات",
+        miningReady: "جاهز",
+        miningActive: "قيد التعدين",
+        miningClaim: "استلام التعدين (+25)",
+        startMiningAd: "بدء التعدين (إعلان)",
+        mintTitle: "سكّ العملة",
+        notLive: "غير مفعّل",
+        mintDesc: "صفحة السكّ مخصصة لعقد العملة الرسمي وقواعد الإصدار المعتمدة.",
+        networkLabel: "الشبكة",
+        supplyLabel: "المعروض الكلي المخطط",
+        mintNotice: "السكّ غير مفعّل حاليًا. لن يتم إنشاء أو إرسال أي عملة من هذه الشاشة.",
+        inviteTitle: "دعوة الأصدقاء",
+        inviteDesc: "شارك رابط الإحالة الخاص بك. اربح 10 عملات NEXORA عن كل إحالة مؤهلة.",
+        copyRef: "نسخ رابط الإحالة",
+        friendsInvited: "الأصدقاء المدعوون",
+        refPendingLabel: "مكافآت بانتظار المطالبة",
+        refPaid: "مكافآت الإحالة المدفوعة",
+        refRateLabel: "مكافأة كل إحالة",
+        claimRef: "مطالبة مكافآت الإحالة (+10/إحالة)",
+        levelsTitle: "المستويات",
+        levelsDesc: "يعتمد مستواك على إجمالي المكافآت المؤكدة التي جمعتها.",
+        progressNext: "التقدم للمستوى التالي",
+        tasksTitle: "المهام والمكافآت",
+        tasksDesc: "أكمل المهام وشاهد إعلانات AdsGram للحصول على نقاط NEXORA.",
+        dailyTaskTitle: "المطالبة اليومية (+2)",
+        dailyTaskSub: "دورة 30 يومًا = +10 بونص • إعلان مكافأة",
+        claimBtn: "مطالبة",
+        claimedBtn: "تمت المطالبة",
+        channelTaskTitle: "الانضمام لقناة NEXORA COIN (+5)",
+        channelStatus: "افتح القناة ثم اضغط تحقق",
+        openChannel: "فتح القناة",
+        verifyBtn: "تحقق",
+        verifiedBtn: "مكتملة",
+        shareTaskTitle: "مشاركة المنصة مع صديق (+10)",
+        readyStatus: "جاهزة",
+        startBtn: "ابدأ",
+        dailyCheckin: "تسجيل الدخول اليومي",
+        streakDesc: "طالب بـ 2 يوميًا مع إعلان. أكمِل 30 يومًا متتالية للحصول على مكافأة 10 نقاط.",
+        currentStreak: "السلسلة الحالية",
+        cycleRewards: "مكافآت الدورة",
+        claimDailyReward: "مطالبة بالمكافأة اليومية",
+        navMining: "التعدين",
+        navMint: "السكّ",
+        navFriends: "الأصدقاء",
+        navLevels: "المستويات",
+        navTasks: "المهام",
+        rankPrefix: "المستوى:",
+        adLoading: "جاري تحميل الإعلان...",
+        adSuccess: "اكتمل الإعلان وتمت إضافة المكافأة.",
+        copied: "تم نسخ رابط الإحالة.",
+        noRefReward: "لا توجد مكافآت إحالة معلقة.",
+        refClaimed: "تمت مطالبة مكافآت الإحالة (+10 لكل إحالة)!",
+        miningStarted: "بدأت جلسة التعدين لمدة 4 ساعات.",
+        miningDone: "تم استلام مكافأة التعدين (+25)!",
+        dailyDone: "تمت إضافة المطالبة اليومية (+2)!",
+        dailyWait: "تمت المطالبة بمكافأة اليوم بالفعل.",
+        verifyFirst: "افتح القناة أولًا ثم اضغط تحقق.",
+        tgOnlyNotice: "افتح التطبيق من داخل تيليجرام لتشغيل إعلانات AdsGram."
+      },
+      es: {
+        ...BASE_EN, tagline: "Minar • Ganar • Crecer", networkBadge: "RED TON • RECOMPENSAS", activeChip: "Activo",
+        welcomeBtn: "🔔 Bienvenida y alertas", yourBalance: "Tu saldo", lifetimeEarned: "Ganado total",
+        timeRemaining: "Tiempo restante", mintBtn: "Acuñar", miningSession: "Sesión de minería",
+        miningReady: "Listo", miningActive: "Activa", miningClaim: "Reclamar (+25)", startMiningAd: "Iniciar (Anuncio)",
+        inviteTitle: "Invitar amigos", copyRef: "Copiar enlace", friendsInvited: "Amigos invitados",
+        refPendingLabel: "Pendientes", refPaid: "Pagadas", claimRef: "Reclamar (+10/ref)",
+        navMining: "Minería", navMint: "Acuñar", navFriends: "Amigos", navLevels: "Niveles", navTasks: "Tareas",
+        rankPrefix: "Rango:", claimBtn: "Reclamar", claimedBtn: "Reclamado", openChannel: "Abrir canal",
+        verifyBtn: "Verificar", verifiedBtn: "Verificado", startBtn: "Iniciar", gotItBtn: "Entendido"
+      },
+      fr: {
+        ...BASE_EN, tagline: "Miner • Gagner • Grandir", networkBadge: "RÉSEAU TON • RÉCOMPENSES", activeChip: "Actif",
+        welcomeBtn: "🔔 Bienvenue & Alertes", yourBalance: "Votre solde", lifetimeEarned: "Total gagné",
+        timeRemaining: "Temps restant", mintBtn: "Mint", miningSession: "Session de minage",
+        miningReady: "Prêt", miningActive: "Actif", miningClaim: "Réclamer (+25)", startMiningAd: "Démarrer (Pub)",
+        inviteTitle: "Inviter des amis", copyRef: "Copier le lien", friendsInvited: "Amis invités",
+        refPendingLabel: "En attente", refPaid: "Payées", claimRef: "Réclamer (+10/parrainage)",
+        navMining: "Minage", navMint: "Mint", navFriends: "Amis", navLevels: "Niveaux", navTasks: "Tâches",
+        rankPrefix: "Rang :", claimBtn: "Réclamer", claimedBtn: "Réclamé", openChannel: "Ouvrir",
+        verifyBtn: "Vérifier", verifiedBtn: "Vérifié", startBtn: "Démarrer", gotItBtn: "Compris"
+      },
+      de: {
+        ...BASE_EN, tagline: "Minen • Verdienen • Wachsen", networkBadge: "TON NETZWERK • BELOHNUNGEN", activeChip: "Aktiv",
+        welcomeBtn: "🔔 Willkommen & Infos", yourBalance: "Guthaben", lifetimeEarned: "Gesamt verdient",
+        timeRemaining: "Verbleibende Zeit", mintBtn: "Mint", miningSession: "Mining-Sitzung",
+        miningReady: "Bereit", miningActive: "Aktiv", miningClaim: "Abholen (+25)", startMiningAd: "Starten (Ad)",
+        inviteTitle: "Freunde einladen", copyRef: "Link kopieren", friendsInvited: "Eingeladene Freunde",
+        refPendingLabel: "Offen", refPaid: "Ausgezahlt", claimRef: "Abholen (+10/Ref)",
+        navMining: "Mining", navMint: "Mint", navFriends: "Freunde", navLevels: "Level", navTasks: "Aufgaben",
+        rankPrefix: "Rang:", claimBtn: "Abholen", claimedBtn: "Abgeholt", openChannel: "Kanal öffnen",
+        verifyBtn: "Prüfen", verifiedBtn: "Geprüft", startBtn: "Starten", gotItBtn: "Verstanden"
+      },
+      ru: {
+        ...BASE_EN, tagline: "Майнь • Зарабатывай • Расти", networkBadge: "СЕТЬ TON • НАГРАДЫ", activeChip: "Активно",
+        welcomeBtn: "🔔 Приветствие", yourBalance: "Ваш баланс", lifetimeEarned: "Всего заработано",
+        timeRemaining: "Осталось времени", mintBtn: "Минт", miningSession: "Сессия майнинга",
+        miningReady: "Готово", miningActive: "Активно", miningClaim: "Забрать (+25)", startMiningAd: "Старт (Реклама)",
+        inviteTitle: "Пригласить друзей", copyRef: "Копировать ссылку", friendsInvited: "Приглашено",
+        refPendingLabel: "Ожидают", refPaid: "Выплачено", claimRef: "Забрать (+10/друг)",
+        navMining: "Майнинг", navMint: "Минт", navFriends: "Друзья", navLevels: "Уровни", navTasks: "Задания",
+        rankPrefix: "Ранг:", claimBtn: "Забрать", claimedBtn: "Получено", openChannel: "Открыть",
+        verifyBtn: "Проверить", verifiedBtn: "Готово", startBtn: "Начать", gotItBtn: "Понятно"
+      },
+      zh: {
+        ...BASE_EN, tagline: "挖矿 • 赚取 • 成长", networkBadge: "TON 网络 • 奖励", activeChip: "运行中",
+        welcomeBtn: "🔔 欢迎与通知", yourBalance: "当前余额", lifetimeEarned: "累计收益",
+        timeRemaining: "剩余时间", mintBtn: "铸造", miningSession: "挖矿会话",
+        miningReady: "就绪", miningActive: "进行中", miningClaim: "领取 (+25)", startMiningAd: "开始 (广告)",
+        inviteTitle: "邀请好友", copyRef: "复制链接", friendsInvited: "已邀请",
+        refPendingLabel: "待领取", refPaid: "已发放", claimRef: "领取 (+10/人)",
+        navMining: "挖矿", navMint: "铸造", navFriends: "好友", navLevels: "等级", navTasks: "任务",
+        rankPrefix: "等级:", claimBtn: "领取", claimedBtn: "已领取", openChannel: "打开频道",
+        verifyBtn: "验证", verifiedBtn: "已完成", startBtn: "开始", gotItBtn: "知道了"
+      },
+      ja: {
+        ...BASE_EN, tagline: "採掘 • 獲得 • 成長", networkBadge: "TON ネットワーク", activeChip: "稼働中",
+        welcomeBtn: "🔔 お知らせ", yourBalance: "残高", lifetimeEarned: "累計獲得",
+        timeRemaining: "残り時間", mintBtn: "ミント", miningSession: "マイニング",
+        miningReady: "準備完了", miningActive: "稼働中", miningClaim: "受取 (+25)", startMiningAd: "開始 (広告)",
+        inviteTitle: "友達招待", copyRef: "リンクをコピー", friendsInvited: "招待数",
+        refPendingLabel: "未受取", refPaid: "受取済", claimRef: "受取 (+10/人)",
+        navMining: "採掘", navMint: "ミント", navFriends: "友達", navLevels: "レベル", navTasks: "タスク",
+        rankPrefix: "ランク:", claimBtn: "受取", claimedBtn: "受取済", openChannel: "開く",
+        verifyBtn: "確認", verifiedBtn: "完了", startBtn: "開始", gotItBtn: "OK"
+      },
+      ko: {
+        ...BASE_EN, tagline: "채굴 • 적립 • 성장", networkBadge: "TON 네트워크", activeChip: "활성",
+        welcomeBtn: "🔔 알림", yourBalance: "잔액", lifetimeEarned: "총 적립",
+        timeRemaining: "남은 시간", mintBtn: "민트", miningSession: "채굴 세션",
+        miningReady: "준비됨", miningActive: "진행중", miningClaim: "받기 (+25)", startMiningAd: "시작 (광고)",
+        inviteTitle: "친구 초대", copyRef: "링크 복사", friendsInvited: "초대 친구",
+        refPendingLabel: "대기중", refPaid: "지급됨", claimRef: "받기 (+10/명)",
+        navMining: "채굴", navMint: "민트", navFriends: "친구", navLevels: "레벨", navTasks: "미션",
+        rankPrefix: "등급:", claimBtn: "받기", claimedBtn: "완료", openChannel: "열기",
+        verifyBtn: "확인", verifiedBtn: "완료", startBtn: "시작", gotItBtn: "확인"
+      },
+      tr: {
+        ...BASE_EN, tagline: "Kaz • Kazan • Büyü", networkBadge: "TON AĞI • ÖDÜLLER", activeChip: "Aktif",
+        welcomeBtn: "🔔 Duyurular", yourBalance: "Bakiyeniz", lifetimeEarned: "Toplam kazanç",
+        timeRemaining: "Kalan süre", mintBtn: "Mint", miningSession: "Madencilik",
+        miningReady: "Hazır", miningActive: "Aktif", miningClaim: "Al (+25)", startMiningAd: "Başlat (Reklam)",
+        inviteTitle: "Arkadaş davet et", copyRef: "Bağlantıyı kopyala", friendsInvited: "Davet edilen",
+        refPendingLabel: "Bekleyen", refPaid: "Ödenen", claimRef: "Al (+10/davet)",
+        navMining: "Madencilik", navMint: "Mint", navFriends: "Arkadaşlar", navLevels: "Seviyeler", navTasks: "Görevler",
+        rankPrefix: "Seviye:", claimBtn: "Al", claimedBtn: "Alındı", openChannel: "Aç",
+        verifyBtn: "Doğrula", verifiedBtn: "Doğrulandı", startBtn: "Başlat", gotItBtn: "Tamam"
+      },
+      hi: {
+        ...BASE_EN, tagline: "माइन • कमाएं • बढ़ें", networkBadge: "TON नेटवर्क", activeChip: "सक्रिय",
+        welcomeBtn: "🔔 सूचनाएं", yourBalance: "आपका बैलेंस", lifetimeEarned: "कुल कमाई",
+        timeRemaining: "शेष समय", mintBtn: "मिंट", miningSession: "माइनिंग सत्र",
+        miningReady: "तैयार", miningActive: "सक्रिय", miningClaim: "क्लेम (+25)", startMiningAd: "शुरू (विज्ञापन)",
+        inviteTitle: "मित्र आमंत्रित करें", copyRef: "लिंक कॉपी करें", friendsInvited: "आमंत्रित मित्र",
+        refPendingLabel: "लंबित", refPaid: "भुगतान", claimRef: "क्लेम (+10/रेफरल)",
+        navMining: "माइनिंग", navMint: "मिंट", navFriends: "मित्र", navLevels: "स्तर", navTasks: "टास्क",
+        rankPrefix: "रैंक:", claimBtn: "क्लेम", claimedBtn: "प्राप्त", openChannel: "खोलें",
+        verifyBtn: "सत्यापित करें", verifiedBtn: "सत्यापित", startBtn: "शुरू", gotItBtn: "ठीक है"
+      },
+      pt: {
+        ...BASE_EN, tagline: "Minerar • Ganhar • Crescer", networkBadge: "REDE TON", activeChip: "Ativo",
+        welcomeBtn: "🔔 Avisos", yourBalance: "Seu saldo", lifetimeEarned: "Total ganho",
+        timeRemaining: "Tempo restante", mintBtn: "Mint", miningSession: "Sessão de mineração",
+        miningReady: "Pronto", miningActive: "Ativo", miningClaim: "Resgatar (+25)", startMiningAd: "Iniciar (Anúncio)",
+        inviteTitle: "Convidar amigos", copyRef: "Copiar link", friendsInvited: "Amigos convidados",
+        refPendingLabel: "Pendente", refPaid: "Pago", claimRef: "Resgatar (+10/indicação)",
+        navMining: "Mineração", navMint: "Mint", navFriends: "Amigos", navLevels: "Níveis", navTasks: "Tarefas",
+        rankPrefix: "Nível:", claimBtn: "Resgatar", claimedBtn: "Resgatado", openChannel: "Abrir",
+        verifyBtn: "Verificar", verifiedBtn: "Verificado", startBtn: "Iniciar", gotItBtn: "Entendi"
+      },
+      it: {
+        ...BASE_EN, tagline: "Mina • Guadagna • Cresci", networkBadge: "RETE TON", activeChip: "Attivo",
+        welcomeBtn: "🔔 Avvisi", yourBalance: "Saldo", lifetimeEarned: "Guadagno totale",
+        timeRemaining: "Tempo rimasto", mintBtn: "Mint", miningSession: "Sessione mining",
+        miningReady: "Pronto", miningActive: "Attivo", miningClaim: "Riscatta (+25)", startMiningAd: "Avvia (Annuncio)",
+        inviteTitle: "Invita amici", copyRef: "Copia link", friendsInvited: "Amici invitati",
+        refPendingLabel: "In attesa", refPaid: "Pagati", claimRef: "Riscatta (+10/invito)",
+        navMining: "Mining", navMint: "Mint", navFriends: "Amici", navLevels: "Livelli", navTasks: "Attività",
+        rankPrefix: "Livello:", claimBtn: "Riscatta", claimedBtn: "Riscattato", openChannel: "Apri",
+        verifyBtn: "Verifica", verifiedBtn: "Verificato", startBtn: "Avvia", gotItBtn: "Ok"
+      },
+      id: {
+        ...BASE_EN, tagline: "Tambang • Hasilkan • Tumbuh", networkBadge: "JARINGAN TON", activeChip: "Aktif",
+        welcomeBtn: "🔔 Info", yourBalance: "Saldo Anda", lifetimeEarned: "Total pendapatan",
+        timeRemaining: "Sisa waktu", mintBtn: "Mint", miningSession: "Sesi Mining",
+        miningReady: "Siap", miningActive: "Aktif", miningClaim: "Klaim (+25)", startMiningAd: "Mulai (Iklan)",
+        inviteTitle: "Undang teman", copyRef: "Salin tautan", friendsInvited: "Teman diundang",
+        refPendingLabel: "Tertunda", refPaid: "Dibayar", claimRef: "Klaim (+10/referral)",
+        navMining: "Mining", navMint: "Mint", navFriends: "Teman", navLevels: "Level", navTasks: "Tugas",
+        rankPrefix: "Rank:", claimBtn: "Klaim", claimedBtn: "Diklaim", openChannel: "Buka",
+        verifyBtn: "Verifikasi", verifiedBtn: "Terverifikasi", startBtn: "Mulai", gotItBtn: "Mengerti"
+      },
+      vi: {
+        ...BASE_EN, tagline: "Đào • Kiếm • Phát triển", networkBadge: "MẠNG TON", activeChip: "Hoạt động",
+        welcomeBtn: "🔔 Thông báo", yourBalance: "Số dư", lifetimeEarned: "Tổng nhận",
+        timeRemaining: "Thời gian còn lại", mintBtn: "Mint", miningSession: "Phiên đào",
+        miningReady: "Sẵn sàng", miningActive: "Đang chạy", miningClaim: "Nhận (+25)", startMiningAd: "Bắt đầu (Quảng cáo)",
+        inviteTitle: "Mời bạn bè", copyRef: "Sao chép liên kết", friendsInvited: "Đã mời",
+        refPendingLabel: "Chờ nhận", refPaid: "Đã trả", claimRef: "Nhận (+10/lượt)",
+        navMining: "Đào", navMint: "Mint", navFriends: "Bạn bè", navLevels: "Cấp độ", navTasks: "Nhiệm vụ",
+        rankPrefix: "Hạng:", claimBtn: "Nhận", claimedBtn: "Đã nhận", openChannel: "Mở",
+        verifyBtn: "Xác minh", verifiedBtn: "Đã xác minh", startBtn: "Bắt đầu", gotItBtn: "Đã hiểu"
+      },
+      fa: {
+        ...BASE_EN, tagline: "استخراج • کسب درآمد • رشد", networkBadge: "شبکه TON • پاداش‌ها", activeChip: "فعال",
+        welcomeBtn: "🔔 خوش‌آمدگویی", alertsTag: "جدید",
+        notifyBanner: "به NEXORA COIN خوش آمدید • +10 به ازای هر دعوت • @NexoraCoinOfficial",
+        welcomeTitle: "خوش‌آمدگویی و اعلان‌ها",
+        welcomeBody: "به NEXORA COIN خوش آمدید! هر ۴ ساعت استخراج (+۲۵)، پاداش روزانه (+۲)، ماموریت‌ها و ۱۰ سکه به ازای هر دعوت.",
+        gotItBtn: "باشه", yourBalance: "موجودی شما", lifetimeEarned: "کل درآمد", timeRemaining: "زمان باقی‌مانده",
+        mintBtn: "مینت", miningSession: "جلسه استخراج", miningReady: "آماده", miningActive: "فعال",
+        miningClaim: "دریافت (+25)", startMiningAd: "شروع (تبلیغ)", inviteTitle: "دعوت دوستان",
+        copyRef: "کپی لینک", friendsInvited: "دوستان دعوت‌شده", refPendingLabel: "در انتظار",
+        refPaid: "پرداخت‌شده", claimRef: "دریافت (+10/دعوت)", navMining: "استخراج", navMint: "مینت",
+        navFriends: "دوستان", navLevels: "سطوح", navTasks: "ماموریت‌ها", rankPrefix: "سطح:",
+        claimBtn: "دریافت", claimedBtn: "دریافت شد", openChannel: "باز کردن", verifyBtn: "تایید",
+        verifiedBtn: "تایید شد", startBtn: "شروع"
+      },
+      ur: {
+        ...BASE_EN, tagline: "مائن • کمائیں • بڑھیں", networkBadge: "TON نیٹ ورک", activeChip: "فعال",
+        welcomeBtn: "🔔 خوش آمدید", alertsTag: "نیا",
+        notifyBanner: "NEXORA COIN میں خوش آمدید • فی ریفرل +10 • @NexoraCoinOfficial",
+        welcomeTitle: "خوش آمدید اور اطلاعات",
+        welcomeBody: "NEXORA COIN میں خوش آمدید! ہر 4 گھنٹے مائننگ (+25)، روزانہ انعام (+2)، ٹاسکس اور فی ریفرل 10 سکے۔",
+        gotItBtn: "ٹھیک ہے", yourBalance: "آپ کا بیلنس", lifetimeEarned: "کل کمائی", timeRemaining: "باقی وقت",
+        mintBtn: "منٹ", miningSession: "مائننگ سیشن", miningReady: "تیار", miningActive: "فعال",
+        miningClaim: "لیں (+25)", startMiningAd: "شروع (اشتہار)", inviteTitle: "دوستوں کو مدعو کریں",
+        copyRef: "لنک کاپی کریں", friendsInvited: "مدعو دوست", refPendingLabel: "زیر التواء",
+        refPaid: "ادا شدہ", claimRef: "لیں (+10/ریفرل)", navMining: "مائننگ", navMint: "منٹ",
+        navFriends: "دوست", navLevels: "لیولز", navTasks: "ٹاسکس", rankPrefix: "درجہ:",
+        claimBtn: "لیں", claimedBtn: "لیا جا چکا", openChannel: "کھولیں", verifyBtn: "تصدیق",
+        verifiedBtn: "تصدیق شدہ", startBtn: "شروع"
+      }
+    };
+
+    const t = (k) => I18N[lang]?.[k] ?? I18N.en[k] ?? k;
+
+    // Populate all language dropdowns once
+    document.querySelectorAll(".lang-switcher").forEach((sel) => {
+      sel.innerHTML = LANG_OPTIONS.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+    });
+
+    const tg = window.Telegram?.WebApp;
+    const userId = tg?.initDataUnsafe?.user?.id || null;
+    const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("startapp") || "";
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    const savedLang = localStorage.getItem("nexora_lang");
+    const tgLang = tg?.initDataUnsafe?.user?.language_code?.slice(0, 2);
+    let lang = urlLang || savedLang || tgLang || "en";
+    if (!I18N[lang]) lang = "en";
+
+    let balance = Number(localStorage.getItem("nexora_balance") || "0");
+    let lifetime = Number(localStorage.getItem("nexora_lifetime") || "0");
+    let miningPending = localStorage.getItem("nexora_mining_pending") === "1";
+    let miningEnd = Number(localStorage.getItem("nexora_mining_end") || "0");
+    let lastDaily = Number(localStorage.getItem("nexora_last_daily") || "0");
+    let streak = Number(localStorage.getItem("nexora_streak") || "0");
+    let cycleRewards = Number(localStorage.getItem("nexora_cycle") || "0");
+    let channelOpened = localStorage.getItem("nexora_channel_opened") === "1";
+    let channelVerified = localStorage.getItem("nexora_channel_verified") === "1";
+    let shareDone = localStorage.getItem("nexora_share_done") === "1";
+    let friendsCount = Number(localStorage.getItem("nexora_friends") || "0");
+    let refPending = Number(localStorage.getItem("nexora_ref_pending") || "0");
+    let refPaid = Number(localStorage.getItem("nexora_ref_paid") || "0");
+    let welcomeSeen = localStorage.getItem("nexora_welcome_seen") === "1";
+
+    // Credit 10 NEXORA pending referral once if launched with ref_ param
+    if (startParam.startsWith("ref_") && localStorage.getItem("nexora_ref_credited") !== "1") {
+      localStorage.setItem("nexora_ref_credited", "1");
+      friendsCount += 1;
+      refPending += REF_REWARD;
+    }
+
+    const CLOUD_KEYS = [
+      "nexora_lang",
+      "nexora_balance",
+      "nexora_lifetime",
+      "nexora_friends",
+      "nexora_ref_pending",
+      "nexora_ref_paid",
+      "nexora_ref_credited"
+    ];
+
+    function syncCloudSave() {
+      try {
+        const cs = tg?.CloudStorage;
+        if (!cs?.setItem) return;
+        const payload = {
+          nexora_lang: lang,
+          nexora_balance: String(balance),
+          nexora_lifetime: String(lifetime),
+          nexora_friends: String(friendsCount),
+          nexora_ref_pending: String(refPending),
+          nexora_ref_paid: String(refPaid),
+          nexora_ref_credited: localStorage.getItem("nexora_ref_credited") || "0"
+        };
+        Object.entries(payload).forEach(([k, v]) => {
+          cs.setItem(k, v, () => {});
+        });
+      } catch (_) {}
+    }
+
+    function saveState() {
+      localStorage.setItem("nexora_lang", lang);
+      localStorage.setItem("nexora_balance", String(balance));
+      localStorage.setItem("nexora_lifetime", String(lifetime));
+      localStorage.setItem("nexora_mining_pending", miningPending ? "1" : "0");
+      localStorage.setItem("nexora_mining_end", String(miningEnd));
+      localStorage.setItem("nexora_last_daily", String(lastDaily));
+      localStorage.setItem("nexora_streak", String(streak));
+      localStorage.setItem("nexora_cycle", String(cycleRewards));
+      localStorage.setItem("nexora_channel_opened", channelOpened ? "1" : "0");
+      localStorage.setItem("nexora_channel_verified", channelVerified ? "1" : "0");
+      localStorage.setItem("nexora_share_done", shareDone ? "1" : "0");
+      localStorage.setItem("nexora_friends", String(friendsCount));
+      localStorage.setItem("nexora_ref_pending", String(refPending));
+      localStorage.setItem("nexora_ref_paid", String(refPaid));
+      localStorage.setItem("nexora_welcome_seen", welcomeSeen ? "1" : "0");
+      syncCloudSave();
+    }
+
+    function hydrateFromCloud(cb) {
+      try {
+        const cs = tg?.CloudStorage;
+        if (!cs?.getItems) return cb?.();
+        cs.getItems(CLOUD_KEYS, (err, data) => {
+          if (!err && data && typeof data === "object") {
+            const cFriends = Number(data.nexora_friends || "0");
+            const cPending = Number(data.nexora_ref_pending || "0");
+            const cPaid = Number(data.nexora_ref_paid || "0");
+            const cBal = Number(data.nexora_balance || "0");
+            const cLife = Number(data.nexora_lifetime || "0");
+
+            if (cFriends > friendsCount) friendsCount = cFriends;
+            if (cPending > refPending) refPending = cPending;
+            if (cPaid > refPaid) refPaid = cPaid;
+            if (cBal > balance) balance = cBal;
+            if (cLife > lifetime) lifetime = cLife;
+            if (data.nexora_ref_credited === "1") {
+              localStorage.setItem("nexora_ref_credited", "1");
+            }
+            if (!urlLang && !savedLang && data.nexora_lang && I18N[data.nexora_lang]) {
+              lang = data.nexora_lang;
+            }
+          }
+          cb?.();
+        });
+      } catch (_) {
+        cb?.();
+      }
+    }
+
+    function addPoints(amount) {
+      balance += amount;
+      lifetime += amount;
+      saveState();
+      renderStats();
+    }
+
+    function getLevel(pts) {
+      if (pts >= 10000) return { name: "Legend", next: 10000, prev: 2000 };
+      if (pts >= 2000) return { name: "Pro", next: 10000, prev: 2000 };
+      if (pts >= 500) return { name: "Builder", next: 2000, prev: 500 };
+      if (pts >= 100) return { name: "Explorer", next: 500, prev: 100 };
+      return { name: "Starter", next: 100, prev: 0 };
+    }
+
+    function formatHMS(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function setMsg(el, text, type = "") {
+      el.textContent = text;
+      el.className = "msg" + (type ? ` ${type}` : "");
+    }
+
+    function formatErr(err) {
+      if (!err) return "empty";
+      if (typeof err === "string") return err;
+      try {
+        const obj = { name: err.name, message: err.message, description: err.description, code: err.code };
+        const s = JSON.stringify(obj);
+        return s === "{}" ? String(err) : s;
+      } catch (_) {
+        return String(err);
+      }
+    }
+
+    let AdController = null;
+    let initErr = "";
+    try {
+      if (typeof window.Adsgram === "undefined") {
+        initErr = "Adsgram SDK not loaded";
+      } else {
+        AdController = window.Adsgram.init({ blockId: BLOCK_ID });
+      }
+    } catch (e) {
+      initErr = "init: " + formatErr(e);
+    }
+
+    function renderDebug(extra = "") {
+      const sdkOk = typeof window.Adsgram !== "undefined";
+      const ctrlOk = Boolean(AdController);
+      document.getElementById("debugBox").innerHTML =
+        `SDK: ${sdkOk} | Controller: ${ctrlOk} | BlockID: ${BLOCK_ID} | UID: ${userId ?? "none"} | Lang: ${lang}` +
+        (extra ? `<br>${extra}` : "");
+    }
+
+    async function showRewardedAd(msgEl) {
+      if (!userId && !tg?.initData) {
+        setMsg(msgEl, t("tgOnlyNotice"), "err");
+      }
+      if (!AdController) {
+        const reason = initErr || "Controller null";
+        setMsg(msgEl, reason, "err");
+        renderDebug(reason);
+        return false;
+      }
+      setMsg(msgEl, t("adLoading"));
+      try {
+        const res = await AdController.show();
+        renderDebug("OK: " + formatErr(res));
+        return true;
+      } catch (err) {
+        const details = formatErr(err);
+        setMsg(msgEl, details, "err");
+        renderDebug("ERR: " + details);
+        return false;
+      }
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      const isRtl = RTL_LANGS.has(lang);
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      document.body.dir = isRtl ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-switcher").forEach((sel) => {
+        sel.value = lang;
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        el.textContent = t(k);
+      });
+          renderStats();
+      renderDebug(initErr);
+    }
+
+    function renderStats() {
+      document.getElementById("balanceVal").textContent = balance.toFixed(4);
+      document.getElementById("lifetimeVal").textContent = lifetime.toFixed(4);
+      document.getElementById("friendsCount").textContent = String(friendsCount);
+      document.getElementById("refPendingVal").textContent = String(refPending);
+      document.getElementById("refPaidVal").textContent = String(refPaid);
+      document.getElementById("streakVal").textContent = `${streak} / 30`;
+      document.getElementById("cycleVal").textContent = `${cycleRewards} / 70`;
+
+      const refUrl = userId
+        ? `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`
+        : `https://t.me/${BOT_USERNAME}?startapp=ref_guest`;
+      document.getElementById("refLinkBox").textContent = refUrl;
+
+      const lvl = getLevel(lifetime);
+      document.getElementById("levelBadge").textContent = lvl.name;
+      document.getElementById("levelNameBig").textContent = lvl.name;
+      document.getElementById("rankLabelCompact").textContent = `${t("rankPrefix")} ${lvl.name}`;
+      const pct = Math.min(100, Math.max(0, Math.round(((lifetime - lvl.prev) / (lvl.next - lvl.prev)) * 100)));
+      document.getElementById("levelPct").textContent = `${pct}%`;
+      document.getElementById("levelFill").style.width = `${pct}%`;
+
+      const now = Date.now();
+      const mineBtn = document.getElementById("mineBtn");
+      const timerEl = document.getElementById("miningTimer");
+      const ringEl = document.getElementById("progressRing");
+      const pctEl = document.getElementById("progressPct");
+      const stateEl = document.getElementById("miningStateText");
+
+      if (miningPending && now >= miningEnd) {
+        timerEl.textContent = "00:00:00";
+        ringEl.style.setProperty("--pct", "100%");
+        pctEl.textContent = "100%";
+        stateEl.textContent = t("miningClaim");
+        mineBtn.disabled = false;
+        mineBtn.textContent = t("miningClaim");
+      } else if (miningPending && now < miningEnd) {
+        const rem = miningEnd - now;
+        const donePct = Math.min(100, Math.max(0, Math.round(((MINE_DURATION_MS - rem) / MINE_DURATION_MS) * 100)));
+        timerEl.textContent = formatHMS(rem);
+        ringEl.style.setProperty("--pct", `${donePct}%`);
+        pctEl.textContent = `${donePct}%`;
+        stateEl.textContent = t("miningActive");
+        mineBtn.disabled = true;
+        mineBtn.textContent = formatHMS(rem);
+      } else {
+        timerEl.textContent = "04:00:00";
+        ringEl.style.setProperty("--pct", "0%");
+        pctEl.textContent = "0%";
+        stateEl.textContent = t("miningReady");
+        mineBtn.disabled = false;
+        mineBtn.textContent = t("startMiningAd");
+      }
+
+      const dailyReady = !lastDaily || (now - lastDaily >= DAILY_DURATION_MS);
+      const dailyAdBtn = document.getElementById("dailyAdBtn");
+      const dailyCardBtn = document.getElementById("dailyCardBtn");
+      dailyAdBtn.disabled = !dailyReady;
+      dailyCardBtn.disabled = !dailyReady;
+      dailyAdBtn.textContent = dailyReady ? t("claimBtn") : t("claimedBtn");
+      dailyCardBtn.textContent = dailyReady ? t("claimDailyReward") : t("claimedBtn");
+
+      const verifyBtn = document.getElementById("verifyChannelBtn");
+      if (channelVerified) {
+        verifyBtn.textContent = t("verifiedBtn");
+        verifyBtn.disabled = true;
+        verifyBtn.classList.add("done");
+      }
+
+      const shareBtn = document.getElementById("shareTaskBtn");
+      if (shareDone) {
+        shareBtn.textContent = t("verifiedBtn");
+        shareBtn.disabled = true;
+        shareBtn.classList.add("done");
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${tab}`).classList.add("active");
+
+        const isTasks = tab === "tasks";
+        document.getElementById("heroHeader").style.display = isTasks ? "none" : "block";
+        document.getElementById("heroLangWrap").style.display = isTasks ? "none" : "flex";
+        document.getElementById("compactHeader").style.display = isTasks ? "flex" : "none";
+      });
+    });
+
+    // Language switchers
+    document.querySelectorAll(".lang-switcher").forEach((sel) => {
+      const onLang = (e) => {
+        lang = e.target.value || "en";
+        saveState();
+        applyLanguage();
+        document.body.style.display = "none";
+        requestAnimationFrame(() => { document.body.style.display = ""; });
+      };
+      sel.addEventListener("change", onLang);
+      sel.addEventListener("input", onLang);
+    });
+
+    // Mining + Ad
+    document.getElementById("mineBtn").addEventListener("click", async () => {
+      const now = Date.now();
+      const msgEl = document.getElementById("miningMsg");
+      if (miningPending && now >= miningEnd) {
+        miningPending = false;
+        miningEnd = 0;
+        addPoints(MINE_REWARD);
+        setMsg(msgEl, t("miningDone"), "ok");
+        return;
+      }
+      if (!miningPending) {
+        const ok = await showRewardedAd(msgEl);
+        if (!ok) return;
+        miningPending = true;
+        miningEnd = Date.now() + MINE_DURATION_MS;
+        saveState();
+        renderStats();
+        setMsg(msgEl, t("miningStarted"), "ok");
+      }
+    });
+
+    document.getElementById("mintQuickBtn").addEventListener("click", () => {
+      document.querySelector('.nav-btn[data-tab="mint"]').click();
+    });
+
+    // Daily check-in + Ad
+    async function handleDailyClaim() {
+      const msgEl = document.getElementById("tasksMsg");
+      const now = Date.now();
+      if (lastDaily && now - lastDaily < DAILY_DURATION_MS) {
+        setMsg(msgEl, t("dailyWait"), "err");
+        return;
+      }
+      const ok = await showRewardedAd(msgEl);
+      if (!ok) return;
+      lastDaily = Date.now();
+      streak = (streak % 30) + 1;
+      const bonus = streak === 30 ? 10 : 0;
+      cycleRewards = Math.min(70, cycleRewards + DAILY_REWARD + bonus);
+      addPoints(DAILY_REWARD + bonus);
+      setMsg(msgEl, t("dailyDone"), "ok");
+    }
+
+    document.getElementById("dailyAdBtn").addEventListener("click", handleDailyClaim);
+    document.getElementById("dailyCardBtn").addEventListener("click", handleDailyClaim);
+
+    // Channel task
+    document.getElementById("openChannelBtn").addEventListener("click", () => {
+      channelOpened = true;
+      saveState();
+      if (tg?.openLink) tg.openLink(CHANNEL_URL);
+      else window.open(CHANNEL_URL, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("verifyChannelBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("tasksMsg");
+      if (!channelOpened) {
+        setMsg(msgEl, t("verifyFirst"), "err");
+        return;
+      }
+      const ok = await showRewardedAd(msgEl);
+      if (!ok) return;
+      channelVerified = true;
+      addPoints(CHANNEL_REWARD);
+      setMsg(msgEl, t("adSuccess"), "ok");
+    });
+
+    // Share task
+    document.getElementById("shareTaskBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("tasksMsg");
+      const refUrl = document.getElementById("refLinkBox").textContent;
+      const shareLink = `https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${encodeURIComponent("NEXORA COIN")}`;
+      if (tg?.openTelegramLink) tg.openTelegramLink(shareLink);
+      else window.open(shareLink, "_blank", "noopener,noreferrer");
+
+      const ok = await showRewardedAd(msgEl);
+      if (!ok) return;
+      shareDone = true;
+      addPoints(SHARE_REWARD);
+      setMsg(msgEl, t("adSuccess"), "ok");
+    });
+
+    // Referrals (+10 per referral) + Worker sync
+    async function syncWorkerReferralStats() {
+      if (!userId) return;
+      try {
+        const res = await fetch(`${API_BASE}/referral/stats?user_id=${encodeURIComponent(userId)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const inv = Number(data.invited ?? 0);
+        const pend = Number(data.pending ?? 0);
+        const paid = Number(data.paid ?? 0);
+        if (inv > friendsCount) friendsCount = inv;
+        if (pend > refPending) refPending = pend;
+        if (paid > refPaid) refPaid = paid;
+        saveState();
+        renderStats();
+      } catch (_) {}
+    }
+
+    async function trackWorkerReferral() {
+      if (!userId || !startParam.startsWith("ref_")) return;
+      const inviterId = startParam.replace("ref_", "").trim();
+      if (!inviterId || inviterId === String(userId)) return;
+      const sentKey = `nexora_worker_ref_${inviterId}_${userId}`;
+      if (localStorage.getItem(sentKey)) return;
+      try {
+        await fetch(`${API_BASE}/referral/track`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            inviter_id: inviterId,
+            invited_id: String(userId),
+            initData: tg?.initData || ""
+          })
+        });
+        localStorage.setItem(sentKey, "1");
+      } catch (_) {}
+    }
+
+    document.getElementById("copyRefBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("refLinkBox").textContent;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      setMsg(document.getElementById("friendsMsg"), t("copied"), "ok");
+    });
+
+    document.getElementById("claimRefBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("friendsMsg");
+      if (userId) {
+        try {
+          const res = await fetch(`${API_BASE}/referral/claim`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user_id: String(userId), initData: tg?.initData || "" })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && Number(data.claimed || 0) > 0) {
+            const amt = Number(data.claimed);
+            refPending = Math.max(0, refPending - amt);
+            refPaid += amt;
+            addPoints(amt);
+            await syncWorkerReferralStats();
+            setMsg(msgEl, t("refClaimed"), "ok");
+            return;
+          }
+        } catch (_) {}
+      }
+      if (refPending <= 0) {
+        setMsg(msgEl, t("noRefReward"), "err");
+        return;
+      }
+      const amt = refPending;
+      refPending = 0;
+      refPaid += amt;
+      addPoints(amt);
+      setMsg(msgEl, t("refClaimed"), "ok");
+    });
+
+    saveState();
+    applyLanguage();
+    hydrateFromCloud(() => {
+      saveState();
+      applyLanguage();
+    });
+    setInterval(renderStats, 1000);
+  </script>
+</body>
+</html>
